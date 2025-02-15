@@ -1,0 +1,1 @@
+Here is the correspondence table for ninix-kagari's features.
