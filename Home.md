@@ -1,4 +1,4 @@
-This wiki contains a table showing the feature compatibility between A and SSP.
+This wiki contains a table showing the feature compatibility between ninix-kagari and SSP.
 
 Below are the meanings of the words used in the table.
 
