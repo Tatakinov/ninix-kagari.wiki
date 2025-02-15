@@ -1,6 +1,8 @@
-Here is the correspondence table for ninix-kagari's features.
+This wiki contains a table showing the feature compatibility between A and SSP.
 
-|Word|Mean|
+Below are the meanings of the words used in the table.
+
+|Word|Meaning|
 |---|---|
 |Extend|More features than SSP|
 |Yes|Supported|
