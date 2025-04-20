@@ -1,8 +1,8 @@
 |SHIORI Event|Support(Extend/Yes/Partially/No)|
 |---|---|
 |`OnAITalk`|Yes|
-|`OnAnchorEnter`|No|
-|`OnAnchorHover`|No|
+|`OnAnchorEnter`|Partially|
+|`OnAnchorHover`|Partially|
 |`OnAnchorSelect`|Yes|
 |`OnAnchorSelectEx`|No|
 |`OnBIFF2Complete`|No|
@@ -26,8 +26,8 @@
 |`OnCPULoadLow`|No|
 |`OnCacheRestore`|No|
 |`OnCacheSuspend`|No|
-|`OnChoiceEnter`|Yes|
-|`OnChoiceHover`|No|
+|`OnChoiceEnter`|Partially|
+|`OnChoiceHover`|Partially|
 |`OnChoiceSelect`|Yes|
 |`OnChoiceSelectEx`|No|
 |`OnChoiceTimeout`|Partially|
