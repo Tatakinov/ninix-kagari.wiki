@@ -103,7 +103,7 @@ $ cp aosora-* /opt/ninix-kagari/bin/
 
 #### 開発用のフォルダのゴーストをデバッグする
 
-環境変数NINIX_HOMEを指定してVSCodeを起動するか、aosora-launch内のninix呼び出し部分にNINIX_HOMEを追記してください。
+環境変数NINIX_HOMEを指定してVSCodeを起動するか、aosora-launch.sh内のninix呼び出し部分にNINIX_HOMEを追記してください。
 
 ```
 $ NINIX_HOME=/path/to/dev/ghost code
