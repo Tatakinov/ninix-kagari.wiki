@@ -8,7 +8,7 @@
 - C++コンパイラ
 - make
 
-下2つは`build-essential`のようなパッケージで一度にインストール出来ると思います。
+下2つはDebianやUbuntuなどapt系では`build-essential`のようなパッケージで一度にインストール出来ると思います。
 
 ## 前提
 
@@ -96,6 +96,10 @@ $ cp aosora-* /opt/ninix-kagari/bin/
 ```
 
 ### VSCode拡張
+
+※2025/07/20現在はまだupstreamが対応していません。
+`https://github.com/Tatakinov/aosora-shiori`の`feature/posix_debugger_support`ブランチの
+vscode-extensionをなんやかんやしてください。
 
 [Aosoraのリリースページ](https://github.com/kanadelab/aosora-shiori/releases)から最新版の
 `vscode-extension.vsix`をVSCodeにインストールします。
