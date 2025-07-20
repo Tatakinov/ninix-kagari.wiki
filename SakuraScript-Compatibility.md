@@ -3,10 +3,10 @@
 |`\![*]`|Yes|
 |`\![anim,add,overlay,ID]`|No|
 |`\![anim,add,text,x,y,横幅,縦幅,文字列,表示時間,r,g,b,文字サイズ,文字名]`|No|
-|`\![anim,clear,ID]`|No|
-|`\![anim,offset,ID,x座標,y座標]`|No|
-|`\![anim,pauseID]`|No|
-|`\![anim,resume,ID]`|No|
+|`\![anim,clear,ID]`|Yes|
+|`\![anim,offset,ID,x座標,y座標]`|yes|
+|`\![anim,pause,ID]`|yes|
+|`\![anim,resume,ID]`|Yes|
 |`\![anim,stop]`|No|
 |`\![biff(,アカウント名)]`|No|
 |`\![bind,カテゴリ名,パーツ名,数値]`|Yes|
@@ -199,7 +199,7 @@
 |`\__q[ID,...]`|Yes|
 |`\__t`|Yes|
 |`\__v`|yes|
-|`\__w[animation,ID]`|No|
+|`\__w[animation,ID]`|Yes|
 |`\__w[時間]`|Yes|
 |`\_a[ID,r2,r3...]`|Yes|
 |`\_a[ID]`|Yes|
