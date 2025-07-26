@@ -98,7 +98,7 @@ $ cp aosora-* /opt/ninix-kagari/bin/
 ### VSCode拡張
 
 ※2025/07/20現在はまだupstreamが対応していません。
-`https://github.com/Tatakinov/aosora-shiori`の`feature/posix_debugger_support`ブランチの
+`https://github.com/Tatakinov/aosora-shiori`の`develop`ブランチの
 vscode-extensionをなんやかんやしてください。
 
 [Aosoraのリリースページ](https://github.com/kanadelab/aosora-shiori/releases)から最新版の
