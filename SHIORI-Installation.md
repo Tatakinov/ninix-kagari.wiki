@@ -63,23 +63,10 @@ $ curl https://github.com/ThePhD/sol2/releases/download/v3.3.0/config.hpp
 $ curl https://github.com/ThePhD/sol2/releases/download/v3.3.0/forward.hpp
 $ curl https://github.com/ThePhD/sol2/releases/download/v3.3.0/sol.hpp
 $ cd -
-$ g++ -shared -std=c++17 -o libkagari.so -I include -O2 kagari.cpp kagari_unix.cpp -llua54
+$ make
 $ mkdir /opt/ninix-kagari/lib/kagari
-$ cp ../mach/linux/libkagari.so /opt/ninix-kagari/lib/kagari/
+$ cp libkagari.so /opt/ninix-kagari/lib/kagari/
 ```
-
-### Note
-
-上記の例はDebianでのビルドであり、それ以外の環境だとlua5.4のライブラリのファイル名が違う場合があります。
-たとえばFedoraでは
-```patch
-- $ g++ -shared -std=c++17 -o libkagari.so -I include -O2 kagari.cpp kagari_unix.cpp -llua54
-+ $ g++ -shared -std=c++17 -o libkagari.so -I include -O2 kagari.cpp kagari_unix.cpp -llua5.4
-+ $ ln -s /usr/lib64/liblua-5.4.so /opt/ninix-kagari/lib/kagari/liblua5.4.so.0
-```
-
-のようにする必要があります。
-最後のシンボリックリンクはKagariのミドルウェア内で使われているライブラリをロードするために必要になります。
 
 ## Aosora
 
