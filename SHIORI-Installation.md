@@ -84,10 +84,6 @@ $ cp aosora-* /opt/ninix-kagari/bin/
 
 ### VSCode拡張
 
-※2025/07/20現在はまだupstreamが対応していません。
-`https://github.com/Tatakinov/aosora-shiori`の`develop`ブランチのAosoraをビルドした上で
-vscode-extensionをなんやかんやしてください。
-
 [Aosoraのリリースページ](https://github.com/kanadelab/aosora-shiori/releases)から最新版の
 `vscode-extension.vsix`をVSCodeにインストールします。
 詳しいやり方はGoogleで調べるなどしてください。
