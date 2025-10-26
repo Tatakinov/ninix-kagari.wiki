@@ -2,6 +2,14 @@
 
 ビルド作業が必要となるSHIORIのビルド方法などのページです。
 
+## ninix-kagariをapt経由でインストールした場合
+
+対応するdebパッケージを、[YAYA](https://github.com/Tatakinov/yaya-shiori)、
+[KAWARI](https://github.com/Tatakinov/kawari)、[KAGARI](https://github.com/Tatakinov/kagari_shiori)、
+[Aosora](https://github.com/Tatakinov/aosora-shiori)からインストールしてください。
+なお、Aosoraのvscode拡張は[upstream](https://github.com/kanadelab/aosora-shiori)から
+インストールしてください。
+
 ## Requirements
 
 - git
