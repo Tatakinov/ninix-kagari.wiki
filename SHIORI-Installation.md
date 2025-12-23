@@ -22,6 +22,18 @@
 
 ここではninix-kagariのインストール先となるパスは標準のインストール先(/opt/ninix-kagari)を前提とします。
 
+## 里々
+
+[里々のリポジトリ](https://github.com/ukatech/satoriya-shiori)のmasterブランチをビルドします。
+
+```
+$ git clone https://github.com/ukatech/satoriya-shiori
+$ cd satoriya-shiori/satoriya/satori
+$ make -f makefile.posix
+$ mkdir /opt/ninix-kagari/lib/satori
+$ cp libsatori.so /opt/ninix-kagari/lib/satori/
+```
+
 ## YAYA
 
 [yaya-shioriのfork](https://github.com/Tatakinov/yaya-shiori)の feature/improve_posix_supportブランチをビルドします。
@@ -92,9 +104,9 @@ $ cp aosora-* /opt/ninix-kagari/bin/
 
 ### VSCode拡張
 
-[Aosoraのリリースページ](https://github.com/kanadelab/aosora-shiori/releases)から最新版の
-`vscode-extension.vsix`をVSCodeにインストールします。
-詳しいやり方はGoogleで調べるなどしてください。
+VSCodeの拡張機能の検索画面で「Aosora」と検索して「Aosora SHIORI」をインストールします。
+あるいは、[Aosoraのリリースページ](https://github.com/kanadelab/aosora-shiori/releases)から
+vsixをダウンロードしてインストールしてください。
 
 #### 開発用のフォルダのゴーストをデバッグする
 
