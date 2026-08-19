@@ -196,6 +196,7 @@ AOプロトコルに準拠したプログラム。
 #### Initialize (NOTIFY)
 
 - Argument0: シェルフォルダのフルパス(例:`/path/to/ghost_dir/shell/master/`)
+- Argument1: この通信におけるクライアントの役割(現在は`AO`か`AI`のどちらかの文字列、AOなのでもちろん`AO`が送られてくる)
 
 文字コードは`UTF-8`固定。
 最後は必ずディレクトリセパレータ`/`で終わっている。
@@ -214,7 +215,7 @@ AOプロトコルに準拠したプログラム。
 AO -> basewareのイベント送信のために必要な情報を送るイベント。
 
 - Argument0: DirectSSTPを送るべき... hwnd(SSP) / UnixSocketのパス(ninix)
-- AO経由の送信であることを示す任意の文字列。SSTPを送るときに`Ao: ${id}`とすることで専用の動作をする
+- Argument1: AO経由の送信であることを示すユニークな任意の文字列。SSTPを送るときに`Ao: ${id}`とすることで専用の動作をする
 
 #### ConfigurationChanged
 
@@ -246,6 +247,12 @@ Argument2: scale,200
 - Argument3: x(`offset`のみ)
 - Argument4: y(`offset`のみ)
 
+#### GetActiveAnimationList (GET)
+
+- Argument0: currentghost.scope(ID).animation.numのIDに対応したside
+
+- Result: currentghost.scope(ID).animation.numの戻り値と同じ文字列
+
 #### Bind (NOTIFY)
 
 ベースウェアが`\![bind,*,*,*]`を解釈した時に呼ばれる。
@@ -265,14 +272,56 @@ Argument2: scale,200
 スクリプトの再生を終える時に呼ばれる。
 `yen-e`なアニメーションを再生するのに使うと良い。
 
+#### OnScopeChange
+
+- Argument0: side
+
+#### Raise (NOTIFY)
+
+- Argument0: side
+
 #### Move (NOTIFY)
 
 `\![move]`や`\![moveasync]`などを解釈した時に呼ばれる。
 
-- Argument0: `sync`/`async`/`cancel`のいずれか
-- Argument1: 移動元から移動先への相対X座標
-- Argument2: 移動元から移動先への相対Y座標
-- Argument3: 移動に掛ける時間(ms)、0なら即時
+- Argument0: side
+- Argument1: `sync`/`async`/`cancel`のいずれか
+- Argument2: 移動元から移動先への相対X座標
+- Argument3: 移動元から移動先への相対Y座標
+- Argument4: 移動に掛ける時間(ms)、0なら即時
+- Argument5: base
+- Argument6: base_offset
+- Argument7: move_offset
+- Argument8-: options 
+
+#### NotifyMenuInfo
+
+- Argument0: 表示するべきメニューの情報のJSON文字列(1行)
+
+JSON文字列の仕様は以下の通り。
+
+1メニューアイテムは以下の情報を持つ。
+```json
+{
+    "type": Type(must),
+    "caption": Caption(must),
+    "list": List(optional),
+    "valid": Boolean(optional),
+    "state": Boolean(optional),
+}
+```
+
+- Type: そのメニューアイテムの振る舞い。`submenu`(子メニューアイテムを持つ)、`site`(recommend/portalなsite)、`change`、`summon`、`balloon`、`shell`、`dressup`、etc...
+
+dressupはベースウェア側は子メニューアイテムを生成せず、AO側で子メニューアイテムを生成する。
+
+これ以外のものについては現状一個一個Typeを定義(設定、ベースウェア情報、終了、全て終了、など)しているが、別の方式にしたほうが良いかもしれない。
+
+- Caption: メニューアイテムに表示したい文字列。
+
+- List: Type = submenuの時の子メニューアイテムのリスト。
+
+- Boolean: true/false。`valid`はそのメニューアイテムがclickableかどうか。`state`はチェックボックスにレ点が入っているかどうか。
 
 ### AO -> baseware
 
@@ -319,8 +368,7 @@ OnMouseClickやOnKeyPress相当の処理 -> そのままDirectSSTPで。
 #### UpdateSurfaceRect (EXECUTE)
 
 ベースウェアにシェルの位置とサイズを通知する。
-バルーンの描画位置を決めることを目的として送るが、
-位置の決定に前述のSizeとPositionを使う場合はこちらは無視して良い。
+バルーンの描画位置を決めることを目的として送る。
 
 - Reference0: side
 - Reference1: x
@@ -344,8 +392,14 @@ OnMouseClickやOnKeyPress相当の処理 -> そのままDirectSSTPで。
 #### GetDescript (EXECUTE)
 
 sakura.nameやkero.name等のghost/masterのdescript.txtに書かれている情報を取得する。
+ウィンドウタイトルを決定したりするのに使う。
 
 - Reference0: key
+
+#### ChangeGhostやChangeBalloon、SummonGhostなど
+
+メニューをクリックされた時用。名前については現状定義しているものの、NotifyMenuInfoで
+任意の名前を使用できるように変えるかもしれない(=ベースウェア共通の名前にしなくても良くする)。*stub*
 
 ## AI
 
@@ -411,6 +465,7 @@ AIプロトコルに準拠したプログラム。
 #### Initialize (NOTIFY)
 
 - Argument0: バルーンフォルダのフルパス(例:`/path/to/ghost_dir/shell/master/`)
+- Argument1: この通信におけるクライアントの役割(現在は`AO`か`AI`のどちらかの文字列、AIなのでもちろん`AI`が送られてくる)
 
 文字コードは`UTF-8`固定。
 最後は必ずディレクトリセパレータ`/`で終わっている。
@@ -427,7 +482,7 @@ AIプロトコルに準拠したプログラム。
 AI -> basewareのイベント送信のために必要な情報を送るイベント。
 
 - Argument0: DirectSSTPを送るべき... hwnd(SSP) / UnixSocketのパス(ninix)
-- AI経由の送信であることを示す任意の文字列。SSTPを送るときに`Ai: ${id}`とすることで専用の動作をする
+- Argument1: AI経由の送信であることを示す任意の文字列。SSTPを送るときに`Ai: ${id}`とすることで専用の動作をする
 
 #### ConfigurationChanged
 
@@ -464,13 +519,18 @@ Argument2: scale,200
 #### SetPosition
 
 - Argument0: side
-- Argument1: x
-- Argument2: y
+- Argument1: 現在所属しているモニタからの相対x座標
+- Argument2: 現在所属しているモニタからの相対y座標
+- Argument3: モニタのx座標
+- Argument4: モニタのy座標
+
+わざわざモニタの座標が別で送られてくるのはLinuxでの問題によるもの。
+詳しくは省くが、AOはXWayland、AIはWayland、という場合に対応できるようにしている。
 
 #### SetDirection
 
 - Argument0: side
-- Argument1: direction 1()/0()
+- Argument1: direction 1(シェルの右側)/0(シェルの左側)
 
 #### AppendText
 
@@ -480,7 +540,9 @@ Argument2: scale,200
 #### AppendImage
 
 - Argument0: side
-- Argument0: path/others
+- Argument1: path/others
+
+*stub*
 
 #### AppendLinkBegin
 
@@ -499,7 +561,7 @@ Argument2: scale,200
 - Argument1: axis
 - Argument2: value
 - Argument3: absolute true / false
-- Argument4: unit px / em / lh
+- Argument4: unit (`px` / `em` / `lh`)
 
 #### NewLine
 
@@ -519,9 +581,11 @@ Argument2: scale,200
 
 #### OpenInputBox
 
-stub
+- Argument0: イベント名
 
 #### OpenScriptInputBox
+
+スクリプト入力のインプットボックスを開く
 
 #### OnScriptBegin (NOTIFY)
 
@@ -530,6 +594,10 @@ stub
 #### OnScriptEnd (NOTIFY)
 
 スクリプトの再生を終える時に呼ばれる。
+
+#### OnScopeChange
+
+- Argument0: side
 
 ### AI -> baseware
 
@@ -558,6 +626,14 @@ UpdateBalloonRectを送った後に送るべき。
 - Reference0: side
 
 #### UpdateBalloonOffset
+
+#### NotifyBalloonClick
+
+`\x`の時にバルーンをクリックされた事をベースウェアへ通知する
+
+#### RaiseSurface
+
+キャラクターが喋り始めたときにサーフェスを前面に持ってくるのに使用
 
 #### AppendError (EXECUTE)
 
@@ -591,5 +667,7 @@ ninix以外のベースウェアで実現出来るかは分からん。
 
 [AOのリファレンス実装](https://github.com/Tatakinov/ao_builtin)
 [AIのリファレンス実装](https://github.com/Tatakinov/ai_builtin)
+[上記をまとめたもの](https://github.com/Tatakinov/sorakado_builtin)
+[VRMを表示できるAO](https://github.com/Tatakinov/sorakado_3d)
 
 が参考に…なるかなあ。
